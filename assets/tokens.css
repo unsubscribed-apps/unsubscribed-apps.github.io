@@ -1,0 +1,89 @@
+/* Unsubscribed design tokens. The one source of truth for the site, the profile assets and anything we make next.
+   Documented at social/brand/system/index.html. Change a value here, never in a page. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/geist-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Color. Ink and bone do the work; Signal means one thing only: cancelled. */
+  --ink: #101011;          /* text, the switch track, primary buttons */
+  --ink-2: #2B2B2E;        /* hover on ink buttons, raised parts of ink surfaces */
+  --ink-3: #3A3A3D;        /* the switch track on ink (as on the approved ink lockup) */
+  --bone: #F3F0E9;         /* page */
+  --bone-2: #EAE6DC;       /* sunken panels on bone */
+  --paper: #FFFFFF;        /* cards that sit on bone */
+  --line: #DED9CE;         /* hairlines on bone */
+  --line-ink: #2E2E31;     /* hairlines on ink */
+  /* Contrast, WCAG 2 formula, checked 2026-12-11: ink on bone 16.7:1, ink on paper 19.0:1. */
+  --text-2: #5E5A52;       /* secondary text: 6.0:1 on bone, 6.9:1 on paper */
+  --text-3: #716D65;       /* captions and meta: 4.5:1 on bone, 5.2:1 on paper. Not on bone-2 (4.1:1) */
+  --text-on-ink: #F3F0E9;
+  --text-on-ink-2: #A8A49B; /* secondary text on ink: 7.7:1 on ink, 5.7:1 on ink-2 */
+  --signal: #FF5A1F;       /* the strike through a price. Nothing else, never text (2.7:1 on bone) */
+
+  /* Product colors belong to the product. Dhun yellow appears only in Dhun's mark and voice bars.
+     These are copied from Dhun's own design system (dhun/docs/design-system.html); change them there first. */
+  --dhun-yellow: #F2B705;
+  --dhun-ink: #1D1D1F;      /* the app icon's square */
+  --dhun-head: #F5F5F7;     /* the bird's head on dark */
+  --pill-bg: rgba(16, 16, 18, 0.96);   /* the dictation pill is always dark */
+  --pill-border: rgba(255, 255, 255, 0.12);
+  --pill-text: #F5F5F7;
+  --pill-muted: #8E8E93;
+  --pill-hint: #A1A1A6;
+  --key-bg: #FFFFFF; --key-border: #D6D6DB; --key-edge: #C4C4CA; --key-ink: #3A3A3C;
+  --key-bg-ink: #2E2E31; --key-border-ink: #3F3F44; --key-edge-ink: #141416; --key-ink-ink: #D8D8DC;
+
+  /* Type. Geist for everything; Geist Mono only for prices and code. No uppercase, tracked-out labels. */
+  --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-display: clamp(44px, 8.4vw, 96px);  /* one line that matters per page */
+  --fs-h2: clamp(30px, 4.6vw, 52px);
+  --fs-h3: 22px;
+  --fs-lead: clamp(18px, 2.1vw, 21px);
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-label: 13px;                         /* Geist 500, sentence case: a caption, never a kicker */
+  --track-display: -0.045em;
+  --track-head: -0.035em;
+
+  /* Space: a 4-point scale. From 12 up it is two doubling ladders a fourth apart (12, 24, 48, 96 and 16, 32, 64, 128),
+     so every step is 4/3 or 3/2 of the one before: the ratios of a perfect fourth and a perfect fifth. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+
+  /* Shape. Corners grow with the size of the thing. */
+  --r-control: 12px;
+  --r-card: 22px;
+  --r-panel: 32px;
+  --r-pill: 999px;
+
+  /* Depth is rare: only what floats casts a shadow. */
+  --shadow-float: 0 1px 2px rgba(16, 16, 17, 0.06), 0 12px 32px rgba(16, 16, 17, 0.10);
+
+  /* Motion. The switch is the only thing that moves on its own; everything else moves because you did something.
+     All of it stops under prefers-reduced-motion. */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);  /* everything that isn't the knob */
+  --t-fast: 160ms;
+  --t-switch: 520ms;                        /* the knob where linear() isn't supported, and the price strike */
+  /* The knob rides a damped spring: x(t) = 1 - e^(-z w t) (cos(wd t) + (z w / wd) sin(wd t)), response 0.42 s
+     (w = 2 pi / 0.42), damping ratio z = 0.72, wd = w sqrt(1 - z^2). It overshoots 3.8% at 0.30 s and is within
+     0.5% by 0.47 s. Sampled into linear() at 32 points, max error 0.14%. Source: social/tools/spring.py. */
+  --spring: linear(0, 0.0017 0.62%, 0.0068 1.25%, 0.0255 2.50%, 0.0387 3.12%, 0.0625 4.06%, 0.1112 5.62%, 0.1564 6.88%,
+    0.2182 8.44%, 0.4581 14.06%, 0.5723 16.88%, 0.6311 18.44%, 0.6753 19.69%, 0.7267 21.25%, 0.7646 22.50%,
+    0.7996 23.75%, 0.8393 25.31%, 0.8678 26.56%, 0.8995 28.12%, 0.9220 29.38%, 0.9464 30.94%, 0.9673 32.50%,
+    0.9847 34.06%, 1.0086 36.88%, 1.0242 39.69%, 1.0341 42.81%, 1.0383 46.56%, 1.0350 52.19%, 1.0130 66.56%,
+    1.0037 75.62%, 0.9990 87.50%, 1);
+  --t-spring: 640ms;
+
+  --page-max: 1120px;
+}

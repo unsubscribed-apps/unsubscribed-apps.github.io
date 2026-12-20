@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhun: free, open source voice typing for Windows and Mac</title>
+<meta name="description" content="Hold a key, talk, let go. Dhun types your words into any app, cleaned up. Free and open source, no word limit, and Private mode runs entirely on your computer.">
+<meta name="theme-color" content="#F3F0E9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unsubscribed">
+<meta property="og:title" content="Stop renting software. Dhun is free, open source voice typing.">
+<meta property="og:description" content="Hold a key, talk, let go. Free and open source, no word limit. Private mode runs entirely on your computer.">
+<meta property="og:url" content="https://unsubscribed-apps.github.io/">
+<meta property="og:image" content="https://unsubscribed-apps.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://unsubscribed-apps.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* Runs before paint: which computer this is, and whether the switch gets to flick. ?device=phone|mac|windows|other overrides. */
+  (function (d, n) {
+    var h = d.documentElement, ua = n.userAgent || '', q = /[?&]device=(phone|mac|windows|other)\b/.exec(location.search);
+    var touchMac = /Macintosh/.test(ua) && n.maxTouchPoints > 1;
+    var os = q ? q[1] : ((n.userAgentData && n.userAgentData.mobile) || /iPhone|iPad|iPod|Android|Mobile/i.test(ua) || touchMac) ? 'phone'
+      : /Windows/.test(ua) ? 'windows' : /Macintosh|Mac OS X/.test(ua) ? 'mac' : 'other';
+    h.className = 'js is-' + os + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : ' intro');
+    setTimeout(function () { h.classList.remove('intro'); }, 3000);
+  })(document, navigator);
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Dhun's bird mark, copied from Dhun's design system. The head takes currentColor; the eye is a hole. -->
+    <symbol id="dhun-mark" viewBox="0 0 32 32">
+      <path d="M22.5,12.3 Q27.5,13.1 30.9,14.9 L23.3,15.7 Z M23.4,16.7 L29.7,17.7 Q26.9,19 23.1,19.1 Z" fill="#F2B705"/>
+      <path d="M3.4,16.6 a10.2,10.2 0 1,0 20.4,0 a10.2,10.2 0 1,0 -20.4,0 Z M15.7,13.2 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z" fill="currentColor" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="dhun-icon" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14.5" fill="#1D1D1F"/>
+      <use href="#dhun-mark" x="11.17" y="11.58" width="39.36" height="39.36" color="#F5F5F7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top wrap">
+  <a class="wordmark" href="./" aria-label="Unsubscribed">
+    <span class="switch" aria-hidden="true"><i class="lbl-o"></i><i class="knob"></i></span>
+    <span>Unsubscribed</span>
+  </a>
+  <a class="top-link" href="https://www.instagram.com/unsubscribed.apps/" rel="noopener">@unsubscribed.apps</a>
+</header>
+
+<main>
+
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <h1 id="hero-h">Stop renting software.</h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="lead">I build free, open source versions of the apps you pay monthly for. First up: Dhun. Hold a key, talk, and your words land in any app.</p>
+      </div>
+
+      <div class="hero-card setting-card" data-state="off">
+        <div class="set-row">
+          <span class="set-icon plain" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+          </span>
+          <div class="set-text">
+            <div class="set-name" id="sub-name">Dictation subscription</div>
+            <div class="set-sub"><s class="price"><span class="vh">Cancelled: </span>$/month</s></div>
+          </div>
+          <button class="switch hero-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sub-name"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></button>
+        </div>
+        <div class="set-row">
+          <svg class="set-icon" aria-hidden="true"><use href="#dhun-icon"/></svg>
+          <div class="set-text">
+            <div class="set-name">Dhun</div>
+            <div class="set-sub">Voice typing for Windows and Mac</div>
+          </div>
+          <span class="set-val">Free</span>
+        </div>
+        <div class="card-foot" data-send>
+          <a class="btn btn-ink btn-block on-computer js-get" href="https://github.com/unsubscribed-apps/dhun/releases/latest/download/Dhun-Windows-Setup.exe" data-goatcounter-click="download-windows-hero">Download for Windows</a>
+          <p class="card-meta on-computer js-get-meta">Windows 10 and 11. There’s a <a href="#mac">Mac beta</a> too.</p>
+          <p class="card-note on-phone">Dhun runs on Windows and Mac. Send this page to your computer and download it there.</p>
+          <div class="btn-row on-phone">
+            <button class="btn btn-ink js-share" type="button" data-goatcounter-click="send-to-computer-hero">Send to my computer</button>
+            <button class="btn btn-line js-copy" type="button" data-goatcounter-click="copy-link-hero">Copy link</button>
+          </div>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how wrap" id="how" aria-labelledby="how-h">
+    <div class="how-copy">
+      <h2 id="how-h">Hold a key. Talk. Let go.</h2>
+      <p class="lead">Dhun types where your cursor is: email, chat, documents, AI chats, terminals. Fillers drop out, and “Tuesday, no, Wednesday” comes out as Wednesday.</p>
+      <p class="small">Right Ctrl on Windows, Right Option on a Mac. You can pick another key in Settings.</p>
+    </div>
+
+    <!-- The demo video (recording 2026-12-12) can replace this stage:
+         <video src="assets/demo.mp4" poster="assets/demo.jpg" playsinline muted loop autoplay></video> -->
+    <div class="stage" data-demo data-phase="done">
+      <div class="said" aria-hidden="true">
+        <p class="label">You say</p>
+        <p class="said-text">“<span class="w x">So,</span> <span class="w x">um,</span> <span class="w">let’s</span> <span class="w">meet</span> <span class="w x">on</span> <span class="w x">Tuesday,</span> <span class="w x">no,</span> <span class="w">Wednesday</span> <span class="w">at</span> <span class="w">three.”</span></p>
+      </div>
+      <div class="win" aria-hidden="true">
+        <div class="win-bar">New message</div>
+        <div class="win-body">
+          <p class="win-to"><span>To</span>Sam</p>
+          <p>Hi Sam,</p>
+          <p class="win-line"><span class="pasted">Let’s meet Wednesday at 3:00.</span><span class="caret"></span></p>
+        </div>
+        <div class="pill demo-pill">
+          <span class="pill-a"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="muted">Listening</span><span class="hint">Esc</span></span>
+          <span class="pill-b"><svg class="check" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="#F5F5F7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="txt">Let’s meet Wednesday at 3:00.</span></span>
+        </div>
+      </div>
+      <div class="try">
+        <button class="key-lg js-key" type="button" aria-describedby="try-hint">Right Ctrl</button>
+        <p class="try-hint" id="try-hint">Try it: hold the key</p>
+      </div>
+      <p class="vh">Example: you say “So, um, let’s meet on Tuesday, no, Wednesday at three.” Dhun pastes “Let’s meet Wednesday at 3:00.”</p>
+    </div>
+  </section>
+
+  <section class="ink band" aria-labelledby="set-h">
+    <div class="wrap band-grid">
+      <div class="band-copy">
+        <h2 id="set-h">Every catch, switched off.</h2>
+        <p class="band-note">All of that is Private mode: free, and it runs on your computer after a one-time 1.1 GB download. If you’d rather use Google’s Gemini, Live and Economy modes run on your own API key. On Google’s paid tier that’s about $0.55 an hour of talking for Live, or $0.08 to $0.13 for Economy, and your audio goes to Google.</p>
+      </div>
+      <ul class="set-list" role="list">
+        <li><span>Monthly bill</span><span class="switch on-ink" aria-hidden="true"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span><span class="vh">: off</span></li>
+        <li><span>Word limit</span><span class="switch on-ink" aria-hidden="true"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span><span class="vh">: off</span></li>
+        <li><span>Account to sign up for</span><span class="switch on-ink" aria-hidden="true"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span><span class="vh">: off</span></li>
+        <li><span>Your voice leaving your computer</span><span class="switch on-ink" aria-hidden="true"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span><span class="vh">: off</span></li>
+        <li><span>Works with the wifi off</span><span class="switch on-ink is-on" aria-hidden="true"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span><span class="vh">: on</span></li>
+        <li><span>Works in any app</span><span class="switch on-ink is-on" aria-hidden="true"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span><span class="vh">: on</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="proof wrap" aria-labelledby="proof-h">
+    <h2 id="proof-h">It hears you. It knows when you’re quiet.</h2>
+    <div class="stats">
+      <div class="stat"><p class="stat-n">2.1%</p><p class="stat-d">word error rate on the dictation set, on your own computer. Dhun’s Live mode, on Google’s Gemini, scored 2.2%.</p></div>
+      <div class="stat"><p class="stat-n">595</p><p class="stat-d">test clips: dictation, audiobooks, accented speech from 23 accent groups, noisy rooms and silence.</p></div>
+      <div class="stat"><p class="stat-n">0</p><p class="stat-d">words typed on 17 recordings of silence and noise.</p></div>
+    </div>
+    <p class="small">Private mode, scored on Dhun Bench. The dictation set is read by text-to-speech voices; the real-speech results, the method and the caveats are all public. <a href="https://github.com/unsubscribed-apps/dhun/blob/main/docs/bench.md">Read the bench</a></p>
+  </section>
+
+  <section class="install wrap" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Free. Yours to keep.</h2>
+    <div class="install-grid">
+      <article class="card" id="windows" aria-labelledby="win-h">
+        <div class="card-head"><h3 id="win-h">Windows</h3><span class="req">Windows 10 or 11, 64-bit</span></div>
+        <ol class="steps">
+          <li>Download and run the installer. You don’t need admin rights.</li>
+          <li>If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. Dhun isn’t code-signed yet, so Windows doesn’t know it.</li>
+          <li>In Settings, click <b>Use Private mode</b>. It downloads once (1.1 GB) while you keep working.</li>
+          <li>Hold <kbd>Right Ctrl</kbd>, talk, let go.</li>
+        </ol>
+        <div class="card-actions on-computer">
+          <a class="btn btn-ink js-dl-win" href="https://github.com/unsubscribed-apps/dhun/releases/latest/download/Dhun-Windows-Setup.exe" data-goatcounter-click="download-windows">Download for Windows</a>
+          <a class="text-link" href="https://github.com/unsubscribed-apps/dhun/releases/latest/download/Dhun-Windows-Portable.zip" data-goatcounter-click="download-windows-portable">Portable version (zip)</a>
+        </div>
+      </article>
+      <article class="card" id="mac" aria-labelledby="mac-h">
+        <div class="card-head"><h3 id="mac-h">Mac <span class="tag">Beta</span></h3><span class="req">Apple Silicon, macOS 14 or later</span></div>
+        <ol class="steps">
+          <li>Download, double-click the file, and drag Dhun into Applications.</li>
+          <li>Dhun isn’t signed by Apple yet, so open Terminal once and run:
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/<wbr>Dhun.app</code><button type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Dhun.app" data-goatcounter-click="copy-mac-command">Copy</button></div>
+          </li>
+          <li>Open Dhun from Applications. In the Settings it opens, click <b>Open Settings</b> under Accessibility and switch Dhun on. Then pick <b>Private</b> and click <b>Download</b>.</li>
+          <li>Hold <kbd>Right Option</kbd>, talk, let go. Allow the microphone the first time.</li>
+        </ol>
+        <p class="small">Intel Macs aren’t supported yet. A few Windows extras, like spoken edits, aren’t on Mac yet.</p>
+        <div class="card-actions">
+          <a class="btn btn-line on-computer js-dl-mac" href="https://github.com/unsubscribed-apps/dhun/releases/latest/download/Dhun-Mac-AppleSilicon.tar.gz" data-goatcounter-click="download-mac">Download for Mac</a>
+          <a class="text-link" href="https://github.com/unsubscribed-apps/dhun/blob/main/docs/install.md#mac-beta">Full Mac guide</a>
+        </div>
+      </article>
+    </div>
+    <div class="send on-phone" data-send>
+      <p>On your phone? Send this page to your computer and install Dhun there.</p>
+      <div class="btn-row">
+        <button class="btn btn-ink js-share" type="button" data-goatcounter-click="send-to-computer">Send to my computer</button>
+        <button class="btn btn-line js-copy" type="button" data-goatcounter-click="copy-link">Copy link</button>
+      </div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="small install-foot">Every download is on the <a href="https://github.com/unsubscribed-apps/dhun/releases/latest">release page</a> with SHA-256 checksums. Dhun is open source, so you can <a href="https://github.com/unsubscribed-apps/dhun">read every line</a>.</p>
+  </section>
+
+  <section class="next wrap" aria-labelledby="next-h">
+    <div class="next-copy">
+      <h2 id="next-h">If something can run on your laptop, you shouldn’t have to rent it.</h2>
+      <p class="lead">Dhun is the first. Tell me the app you’re tired of paying for every month. If enough of you say the same one, it might be next.</p>
+      <a class="btn btn-line" href="https://www.instagram.com/unsubscribed.apps/" rel="noopener" data-goatcounter-click="tell-me-instagram">Tell me on Instagram</a>
+    </div>
+    <div class="setting-card next-card" aria-hidden="true">
+      <div class="set-row">
+        <svg class="set-icon"><use href="#dhun-icon"/></svg>
+        <div class="set-text"><div class="set-name">Voice typing</div><div class="set-sub">Now Dhun, free</div></div>
+        <span class="switch"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span>
+      </div>
+      <div class="set-row is-next">
+        <span class="set-icon plain">?</span>
+        <div class="set-text"><div class="set-name">Next app</div><div class="set-sub">You pick</div></div>
+        <span class="switch is-on"><i class="lbl-i"></i><i class="lbl-o"></i><i class="knob"></i></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <a class="wordmark" href="./" aria-label="Unsubscribed">
+      <span class="switch" aria-hidden="true"><i class="lbl-o"></i><i class="knob"></i></span>
+      <span>Unsubscribed</span>
+    </a>
+    <p>Free, open source versions of the apps you pay monthly for. Unsubscribed is an educational project, not a company. Dhun is designed and engineered by Rabin Singh.</p>
+    <nav aria-label="Links">
+      <a href="https://www.instagram.com/unsubscribed.apps/" rel="noopener">Instagram</a>
+      <a href="https://github.com/unsubscribed-apps/dhun" data-goatcounter-click="source-code">Source code</a>
+      <a href="https://github.com/unsubscribed-apps/dhun/blob/main/docs/install.md">Install guide</a>
+      <a href="https://github.com/unsubscribed-apps/dhun/issues">Report a problem</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
