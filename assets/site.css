@@ -49,6 +49,16 @@ main > .hero { padding-top: var(--s6); }
 .intro .hero-card .price, .hero-card[data-state="on"] .price { color: var(--ink); }
 .intro .hero-card .price::after, .hero-card[data-state="on"] .price::after { transform: scaleX(0); transition-delay: 0s; }
 
+/* Why: the story before the product. Voice is next, and like the keyboard it shouldn't be rented. */
+.why { display: grid; gap: var(--s5); }
+@media (min-width: 960px) { .why { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: start; gap: var(--s8); } }
+.why h2 { max-width: 12ch; }
+.why .lead { max-width: 40ch; }
+.why .lead + .lead { margin-top: var(--s4); }
+.why-n { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--line); max-width: 40ch;
+         font-size: var(--fs-lead); line-height: 1.45; color: var(--text-2); }
+.why-n span { display: block; margin-bottom: 6px; font-size: var(--fs-h2); font-weight: 600; line-height: 1; letter-spacing: var(--track-head); color: var(--ink); }
+
 /* How it works */
 .how { display: grid; gap: var(--s7); }
 @media (min-width: 960px) { .how { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); align-items: center; gap: var(--s8); } }
@@ -122,6 +132,12 @@ main > .hero { padding-top: var(--s6); }
 .proof > .small { margin-top: var(--s5); max-width: 72ch; }
 
 /* Install */
+.install-help { margin-top: 18px; }
+.install-help summary { display: inline-block; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.install-help summary::-webkit-details-marker { display: none; }
+.install-video { margin-top: var(--s3); }
+.install-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--bone); }
+.install-video figcaption { margin-top: var(--s3); }
 .install-grid { display: grid; gap: var(--s4); margin-top: var(--s7); }
 @media (min-width: 900px) { .install-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 .card { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--paper); scroll-margin-top: var(--s5); }
